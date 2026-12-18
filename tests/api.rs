@@ -177,7 +177,10 @@ async fn onramp_session_valid() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(json["status"], "pending");
     assert!(json["session_id"].is_string());
-    assert!(json["partner_url"].as_str().unwrap().starts_with("https://"));
+    assert!(json["partner_url"]
+        .as_str()
+        .unwrap()
+        .starts_with("https://"));
 }
 
 #[tokio::test]
